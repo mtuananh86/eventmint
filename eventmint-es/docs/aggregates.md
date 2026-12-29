@@ -4,4 +4,4 @@
 
 `defaultLoadStrategy()` returns `AggregateLoadStrategy.Full` when the definition leaves the strategy null.
 
-`Aggregate` is the loaded root plus version. Load leaves `eventRecords` empty. After emit, scopes attach the newly appended rows. History reads use `EventStore.loadEventsPage`.
+`Aggregate` is the loaded root plus version and stream metadata. It carries no events. History reads use `EventStore.loadEventsPage`, and newly written rows are on `AggregateAppendResult.appendedEvents`.

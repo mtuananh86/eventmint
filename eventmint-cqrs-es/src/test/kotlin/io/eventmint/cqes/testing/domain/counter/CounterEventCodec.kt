@@ -1,5 +1,5 @@
 /**
- * [CounterSerde] for test persistence round-trips.
+ * [CounterEventCodec] for test persistence round-trips.
  */
 package io.eventmint.cqes.testing.domain.counter
 

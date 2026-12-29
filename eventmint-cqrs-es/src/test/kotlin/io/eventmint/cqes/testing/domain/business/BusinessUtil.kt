@@ -1,5 +1,5 @@
 /**
- * Cross-cutting test utilities: [BusinessNamePolicy] and [BusinessSerde].
+ * Cross-cutting test utilities: [BusinessNamePolicy] and [BusinessEventCodec].
  */
 package io.eventmint.cqes.testing.domain.business
 

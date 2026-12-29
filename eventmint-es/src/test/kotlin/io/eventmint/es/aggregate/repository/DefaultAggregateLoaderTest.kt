@@ -28,7 +28,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 class DefaultAggregateLoaderTest {
     private data class CounterRoot(
@@ -87,12 +86,10 @@ class DefaultAggregateLoaderTest {
         assertEquals(5, loaded.root.value)
         assertEquals(2L, loaded.version)
         assertEquals(AggregateLoadStrategy.Full, loaded.loadStrategy)
-        assertTrue(loaded.events.isEmpty())
-        assertTrue(loaded.eventRecords.isEmpty())
     }
 
     @Test
-    fun `full load folds across event pages without retaining history`() {
+    fun `full load folds across event pages`() {
         val store = LoaderEventStore()
         val id = AggregateId("agg-pages")
         val events = (1..EventStore.DEFAULT_LOAD_PAGE_SIZE + 1).map { encoded(1) }
@@ -101,8 +98,7 @@ class DefaultAggregateLoaderTest {
         val loaded = DefaultAggregateLoader(store).load(definition, id, AggregateLoadStrategy.Full)
 
         assertEquals(EventStore.DEFAULT_LOAD_PAGE_SIZE + 1, loaded.root.value)
-        assertTrue(loaded.events.isEmpty())
-        assertTrue(loaded.eventRecords.isEmpty())
+        assertEquals(EventStore.DEFAULT_LOAD_PAGE_SIZE + 1L, loaded.version)
     }
 
     @Test

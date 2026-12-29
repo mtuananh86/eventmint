@@ -63,8 +63,6 @@ class AggregateLoaderExtensionsTest {
                 definition = testDefinition,
                 version = 3L,
                 loadStrategy = AggregateLoadStrategy.Full,
-                eventRecords = emptyList(),
-                events = emptyList(),
             )
             val loader = object : AggregateLoader {
                 override fun <AR : AggregateRoot, E : AggregateEvent> load(

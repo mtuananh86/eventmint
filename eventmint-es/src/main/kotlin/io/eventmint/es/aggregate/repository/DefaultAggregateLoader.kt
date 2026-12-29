@@ -16,9 +16,8 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 /**
  * Loads current aggregate state by folding [EventStore.loadEventsPage] pages.
  *
- * The loader does not retain replayed history on [Aggregate.eventRecords] or [Aggregate.events].
- * Callers that need history read [EventStore.loadEventsPage]. After a later append, scopes attach
- * only the newly appended rows.
+ * The returned [Aggregate] holds the folded root and stream version. Callers that need history
+ * read [EventStore.loadEventsPage].
  */
 internal class DefaultAggregateLoader(
     private val eventStore: EventStore,
@@ -81,9 +80,6 @@ internal class DefaultAggregateLoader(
             definition = def,
             version = aggregateMeta.version,
             loadStrategy = loadStrategy,
-            eventRecords = emptyList(),
-            events = emptyList(),
-            encodedEvents = emptyList(),
         )
     }
 

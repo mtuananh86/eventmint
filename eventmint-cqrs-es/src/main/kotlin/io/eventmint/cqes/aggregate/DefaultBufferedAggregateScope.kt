@@ -54,7 +54,7 @@ internal data class PendingBatch<E : AggregateEvent>(
  *   [io.eventmint.domain.aggregate.AggregateNotFound] is thrown immediately — no silent upsert fallback.
  * - [root], [originalRoot], and [aggregate] are available immediately after construction.
  * - After each [emit], [root] updates immediately to reflect all buffered (staged) events.
- *   [aggregate.version] and [aggregate.eventRecords] retain their persisted (pre-flush) values
+ *   [aggregate.version] retains its persisted (pre-flush) value
  *   until the session is flushed — [root] is the authoritative in-session state; [aggregate]
  *   represents the persisted snapshot at the start of the session.
  * - On [flush], consecutive batches with identical metadata are combined, then each combined batch
@@ -82,7 +82,7 @@ internal class DefaultBufferedAggregateScope<
     override val id: ID get() = domainId
 
     // Update mode: loaded from the store at construction; root is updated in-memory as events
-    // are buffered via emit(). version and eventRecords reflect the persisted (pre-flush) state.
+    // are buffered via emit(). version reflects the persisted (pre-flush) state.
     // Create mode: always null — no materialized aggregate exists in memory during a buffered
     // create session. Draft root state is tracked separately via createDraftRoot.
     // Cleared to null after flush in both modes.

@@ -10,8 +10,7 @@ import io.eventmint.es.event.repository.EventStore
  */
 enum class AggregateLoadStrategy {
     /**
-     * Fold every stream row via [EventStore.loadEventsPage]. [Aggregate.eventRecords] stays
-     * empty after load. History reads use [EventStore.loadEventsPage].
+     * Fold every stream row via [EventStore.loadEventsPage]. History reads use the same API.
      */
     Full,
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+      EventMint schema changelog.
+      Include this file first in the application master changelog so the
+      EventMint SQL script runs before application changesets.
+    -->
+
+    <changeSet id="eventmint-1-create-event-log" author="eventmint">
+        <comment>Create the EventMint event log schema.</comment>
+        <sqlFile path="../migration/V1__eventmint_create_event_log.sql"
+                 relativeToChangelogFile="true"
+                 splitStatements="true"
+                 stripComments="true"/>
+    </changeSet>
+</databaseChangeLog>

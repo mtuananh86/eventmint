@@ -24,8 +24,8 @@
 
 ## Serialization and storage
 
-- EventMint serde is JSON only for event payload, event metadata, and audit payload/metadata.
-- The default JSON library is kotlinx.serialization (`EventJson`). Supply another `EventSerializer` or `EventMetadataCodec` to use a different JSON library.
+- EventMint serde is JSON only for event payload, event metadata, and audit payload/metadata. In code, these are `String` values holding JSON text.
+- The default JSON library is kotlinx.serialization (`EventJson`). Supply another `EventSerde` or `EventMetadataCodec` to use a different JSON library.
 - Postgres stores those JSON bodies as `jsonb`, the same storage type kapi uses for event data.
 
 ## Runtime semantics

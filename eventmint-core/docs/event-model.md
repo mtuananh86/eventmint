@@ -16,7 +16,7 @@ Runtime invocation attributes such as command tracing live on `MutableMetadata`,
 
 `EmptyEventMetadata` is the empty value. `MapEventMetadata` stores named values. `EventMetadataCodec` encodes metadata to the JSON text stored on persisted rows.
 
-EventMint persists event and audit `payload` and `metadata` as JSON text. The default serializer is kotlinx.serialization JSON (`EventJson`, aligned with kapi `eventJson`). Supply another `EventSerializer` or `EventMetadataCodec` to use a different JSON library. `@Serializable` event and metadata classes should mark `Instant` fields `@Contextual`, or register `InstantIso8601Serializer` themselves.
+EventMint persists event and audit `payload` and `metadata` as JSON text. The default serde is kotlinx.serialization JSON (`EventJson`, aligned with kapi `eventJson`). Supply another `EventSerde` or `EventMetadataCodec` to use a different JSON library. `@Serializable` event and metadata classes should mark `Instant` fields `@Contextual`, or register `InstantIso8601Serializer` themselves.
 
 ## Deliveries
 

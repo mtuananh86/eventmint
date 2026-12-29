@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+if [[ -z $(which ktlint) ]] ; then
+  echo "ktlint command not found, please install and make sure it's on your PATH"
+  echo "\tRecommend using asdf: https://github.com/asdf-vm/asdf"
+  exit 1
+fi
+
+# Run ktlint across all EventMint modules.
+ktlint 'eventmint-*/src/**/*.kt' '!**/build/generated/**' "$@"
+

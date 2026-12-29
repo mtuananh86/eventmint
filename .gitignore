@@ -1,0 +1,22 @@
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+# Local env (secrets); use .env.sample as a template
+.env
+env
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+.DS_Store
+
+logs/
+bin/
+
+.cursor/
+
+.kotlin/

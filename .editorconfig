@@ -1,0 +1,43 @@
+
+# stop searching here
+root = true
+
+[*]
+end_of_line=lf
+insert_final_newline=true
+
+# noinspection EditorConfigKeyCorrectness
+[**.{kt,kts}]
+ktlint_code_style = ktlint_official
+indent_style=space
+indent_size=4
+tab_width=4
+charset=utf-8
+trim_trailing_whitespace=true
+max_line_length=120
+ktlint_standard_argument-list-wrapping=disabled
+ktlint_standard_chain-method-continuation=disabled
+ktlint_standard_function-signature=disabled
+ktlint_standard_kdoc=disabled
+ktlint_standard_multiline-expression-wrapping=disabled
+ktlint_standard_no-blank-line-in-list=disabled
+ktlint_standard_no-wildcard-imports=disabled
+ktlint_standard_trailing-comma-on-call-site=disabled
+ij_kotlin_imports_layout=*,java.**,javax.**,kotlin.**,^
+ij_kotlin_name_count_to_use_star_import = 5
+ij_kotlin_name_count_to_use_star_import_for_members = 3
+ij_kotlin_packages_to_use_import_on_demand = io.ktor.**
+ij_kotlin_allow_trailing_comma=true
+# Note: Call site trailing comma checking is disabled
+# Kotlin code convention says it's optional, ktlint wants to enforce
+#   as always yes for multi-line call site or always no neither of
+#   which enhance readability.
+#   So we make it optional by disabling the checking.
+
+[**.md]
+indent_size=2
+tab_width=2
+
+# noinspection EditorConfigKeyCorrectness
+[src/test/**.kt]
+ktlint_ignore_back_ticked_identifier=true

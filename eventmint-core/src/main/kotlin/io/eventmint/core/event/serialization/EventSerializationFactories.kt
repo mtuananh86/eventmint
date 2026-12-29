@@ -4,9 +4,9 @@ import io.eventmint.core.event.EventMetadata
 import io.eventmint.core.event.EventMetadataCodec
 import kotlinx.serialization.json.Json
 
-/** Default kotlinx JSON [EventSerializer]. */
-fun buildEventSerializer(json: Json = EventJson): EventSerializer =
-    JsonEventSerializer(json)
+/** Default kotlinx JSON [EventSerde]. */
+fun buildEventSerde(json: Json = EventJson): EventSerde =
+    JsonEventSerde(json)
 
 /** Default kotlinx JSON [EventMetadataCodec] for map-backed, empty, and `@Serializable` metadata. */
 fun buildEventMetadataCodec(

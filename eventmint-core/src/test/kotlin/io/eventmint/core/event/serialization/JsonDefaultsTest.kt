@@ -25,11 +25,11 @@ private data class JsonWireMetadata(
 
 class JsonDefaultsTest {
     @Test
-    fun `default event serializer roundtrips JSON`() {
-        val serializer = buildEventSerializer()
+    fun `default event serde roundtrips JSON`() {
+        val serde = buildEventSerde()
         val event = JsonWireEvent(value = 7)
-        val payload = serializer.serialize(event)
-        val decoded = serializer.deserialize(payload, JsonWireEvent::class.java)
+        val payload = serde.serialize(event)
+        val decoded = serde.deserialize(payload, JsonWireEvent::class.java)
         assertEquals(7, decoded.value)
         assertTrue(payload.contains("\"value\":7"))
     }
@@ -48,9 +48,9 @@ class JsonDefaultsTest {
     }
 
     @Test
-    fun `custom event serializer can replace the default JSON library`() {
-        val serializer =
-            object : EventSerializer {
+    fun `custom event serde can replace the default JSON library`() {
+        val serde =
+            object : EventSerde {
                 override fun serialize(event: Event): String = """{"custom":true}"""
 
                 override fun <E : Event> deserialize(payload: String, eventClass: Class<E>): E {
@@ -58,7 +58,7 @@ class JsonDefaultsTest {
                     return JsonWireEvent(value = 1) as E
                 }
             }
-        assertEquals("""{"custom":true}""", serializer.serialize(JsonWireEvent(value = 7)))
-        assertEquals(1, serializer.deserialize("{}", JsonWireEvent::class.java).value)
+        assertEquals("""{"custom":true}""", serde.serialize(JsonWireEvent(value = 7)))
+        assertEquals(1, serde.deserialize("{}", JsonWireEvent::class.java).value)
     }
 }

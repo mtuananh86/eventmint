@@ -9,7 +9,7 @@ import io.eventmint.core.event.envelope.buildEventEnvelopeDecoder
 import io.eventmint.core.event.envelope.buildEventEnvelopeEncoder
 import io.eventmint.core.event.id.RandomEventIdGenerator
 import io.eventmint.core.event.serialization.buildEventMetadataCodec
-import io.eventmint.core.event.serialization.buildEventSerializer
+import io.eventmint.core.event.serialization.buildEventSerde
 import io.eventmint.core.event.type.AnnotationClassToTypeResolver
 import io.eventmint.core.event.type.CompositeEventTypeStrategy
 import io.eventmint.core.event.type.EventTypeCatalog
@@ -117,13 +117,13 @@ class EventTypeStrategyEnvelopeIntegrationTest {
             )
             val encoder = buildEventEnvelopeEncoder(
                 eventTypeStrategy = strategy,
-                eventSerializer = buildEventSerializer(),
+                eventSerde = buildEventSerde(),
                 metadataCodec = buildEventMetadataCodec(),
                 eventIdGenerator = RandomEventIdGenerator(),
             )
             val decoder = buildEventEnvelopeDecoder(
                 eventTypeStrategy = strategy,
-                eventSerializer = buildEventSerializer(),
+                eventSerde = buildEventSerde(),
             )
 
             val event = AnnotatedWireEvent(value = 42)
@@ -168,7 +168,7 @@ class EventTypeStrategyEnvelopeIntegrationTest {
             )
             val decoder = buildEventEnvelopeDecoder(
                 eventTypeStrategy = strategy,
-                eventSerializer = buildEventSerializer(),
+                eventSerde = buildEventSerde(),
             )
 
             val unknownRecord = EventRecord(

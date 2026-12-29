@@ -6,20 +6,20 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 
 /**
- * Default [EventSerializer] using kotlinx.serialization JSON.
+ * Default [EventSerde] using kotlinx.serialization JSON.
  *
- * Event classes must be `@Serializable`. Supply another [EventSerializer] to use a different JSON library.
+ * Event classes must be `@Serializable`. Supply another [EventSerde] to use a different JSON library.
  */
-class JsonEventSerializer(
+class JsonEventSerde(
     private val json: Json = EventJson,
-) : EventSerializer {
+) : EventSerde {
     override fun serialize(event: Event): String =
-        json.encodeToString(eventSerializer(event.javaClass), event)
+        json.encodeToString(eventSerde(event.javaClass), event)
 
     override fun <E : Event> deserialize(payload: String, eventClass: Class<E>): E =
-        json.decodeFromString(eventSerializer(eventClass), payload)
+        json.decodeFromString(eventSerde(eventClass), payload)
 }
 
 @Suppress("UNCHECKED_CAST")
-internal fun <E : Any> eventSerializer(eventClass: Class<E>): KSerializer<E> =
+internal fun <E : Any> eventSerde(eventClass: Class<E>): KSerializer<E> =
     serializer(eventClass) as KSerializer<E>

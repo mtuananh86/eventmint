@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Tags the current commit with the version from gradle.properties and pushes the tag.
+set -euo pipefail
+
+remote="${RELEASE_REMOTE:-origin}"
+cd "$(dirname "$0")/.."
+
+fail() {
+  echo "Error: $*" >&2
+  exit 1
+}
+
+# Prints the remote ref if it exists. Fails when the remote cannot be reached.
+remote_ref() {
+  local status=0
+  git ls-remote --exit-code "$remote" "$1" || status=$?
+  if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
+    fail "cannot reach remote '$remote'"
+  fi
+}
+
+version="$(sed -n 's/^version=//p' gradle.properties | tr -d '[:space:]')"
+if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || [[ "$version" == *SNAPSHOT* ]]; then
+  fail "invalid version '$version' in gradle.properties. Use a form like 1.2.3 or 1.2.3-rc.1."
+fi
+tag="v$version"
+
+existing="$(remote_ref "refs/tags/$tag")"
+if [ -n "$existing" ]; then
+  echo "$tag is already released. Nothing to do. Bump 'version' in gradle.properties to release again."
+  exit 0
+fi
+
+repo_ref="$(remote_ref "refs/heads/maven-repo")"
+if [ -n "$repo_ref" ]; then
+  git fetch --quiet --depth=1 "$remote" refs/heads/maven-repo
+  if git cat-file -e "FETCH_HEAD:io/eventmint/eventmint-core/$version" 2>/dev/null; then
+    echo "$version is already published. Nothing to do. Bump 'version' in gradle.properties to release again."
+    exit 0
+  fi
+fi
+
+[ -z "$(git status --porcelain)" ] || fail "commit or stash your changes before releasing."
+
+branch="$(git symbolic-ref --quiet --short HEAD)" || fail "check out a branch before releasing."
+head="$(git rev-parse HEAD)"
+pushed="$(remote_ref "refs/heads/$branch")"
+[ "${pushed%%[[:space:]]*}" = "$head" ] || fail "branch '$branch' is not in sync with '$remote'. Push or pull first."
+
+if git rev-parse --quiet --verify "refs/tags/$tag" > /dev/null; then
+  [ "$(git rev-parse "$tag^{commit}")" = "$head" ] || fail "local tag $tag points to another commit."
+else
+  git tag "$tag"
+fi
+
+git push "$remote" "refs/tags/$tag"
+echo "Pushed $tag. GitHub Actions will now build and publish the release."

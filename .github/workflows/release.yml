@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Read version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || [[ "$version" == *SNAPSHOT* ]]; then
+            echo "Tag must look like v1.2.3 or v1.2.3-rc.1" >&2
+            exit 1
+          fi
+          declared="$(sed -n 's/^version=//p' source/gradle.properties | tr -d '[:space:]')"
+          if [ "$version" != "$declared" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version=$declared in gradle.properties" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check out Maven repository branch
+        working-directory: source
+        run: |
+          repo="$GITHUB_WORKSPACE/maven-repo"
+          if git ls-remote --exit-code --heads origin maven-repo > /dev/null; then
+            git fetch --depth=1 origin maven-repo
+            git worktree add -B maven-repo "$repo" FETCH_HEAD
+          else
+            git worktree add --detach "$repo"
+            git -C "$repo" checkout --orphan maven-repo
+            git -C "$repo" rm -rfq .
+          fi
+          if [ -d "$repo/io/eventmint/eventmint-core/$VERSION" ]; then
+            echo "Version $VERSION is already released" >&2
+            exit 1
+          fi
+
+      - name: Test and publish
+        working-directory: source
+        run: ./gradlew test publishAllPublicationsToReleaseRepository "-PreleaseRepo=$GITHUB_WORKSPACE/maven-repo"
+
+      - name: Push Maven repository
+        working-directory: maven-repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Release $VERSION"
+          git push origin HEAD:maven-repo
+
+      - name: Create GitHub release
+        working-directory: maven-repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" io/eventmint/*/"$VERSION"/*.jar --verify-tag --generate-notes

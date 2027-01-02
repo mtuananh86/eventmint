@@ -61,6 +61,14 @@ jobs:
         working-directory: source
         run: ./gradlew test publishAllPublicationsToReleaseRepository "-PreleaseRepo=$GITHUB_WORKSPACE/maven-repo"
 
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-reports
+          path: source/*/build/reports/tests/**
+          if-no-files-found: ignore
+
       - name: Push Maven repository
         working-directory: maven-repo
         run: |

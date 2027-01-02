@@ -18,6 +18,7 @@
 ## Repository documentation
 
 - [`docs/architecture.md`](docs/architecture.md) — module map
+- [`docs/releasing.md`](docs/releasing.md) — versioning and releases
 - [`docs/postgres-schema.md`](docs/postgres-schema.md) — PostgreSQL layout
 - [`docs/postgres-migrations.md`](docs/postgres-migrations.md) — Flyway and Liquibase
 - [`docs/postgres-production-readiness.md`](docs/postgres-production-readiness.md) — checklist
@@ -48,3 +49,30 @@
 1. Open the module README for the layer you need.
 2. Follow that module's `docs/README.md` index.
 3. Use `docs/architecture.md` for the full stack.
+
+## Using EventMint from another project
+
+GitHub Actions builds every module when a version tag is pushed, and stores the artifacts on the `maven-repo` branch.
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://raw.githubusercontent.com/mtuananh86/eventmint/maven-repo") {
+        content { includeGroup("io.eventmint") }
+    }
+}
+
+dependencies {
+    implementation("io.eventmint:eventmint-cqrs-es:0.1.0")
+}
+```
+
+## Releasing
+
+All modules share the `version` in `gradle.properties`. Set it, commit and push, then run:
+
+```bash
+scripts/release
+```
+
+See [`docs/releasing.md`](docs/releasing.md) for examples and troubleshooting.

@@ -76,3 +76,9 @@ scripts/release
 ```
 
 See [`docs/releasing.md`](docs/releasing.md) for examples and troubleshooting.
+
+To install the current version in your local Maven repository:
+
+```bash
+scripts/publish-local
+```

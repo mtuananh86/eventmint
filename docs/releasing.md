@@ -1,6 +1,6 @@
 # Releasing EventMint
 
-`scripts/release` publishes a new EventMint version by tagging the current commit and pushing that tag to GitHub.
+`scripts/release` publishes a new EventMint version by tagging the current commit and pushing that tag to GitHub. `scripts/publish-local` installs the same version on your machine only. See [Publish locally](#publish-locally).
 
 ## How it works
 
@@ -102,15 +102,79 @@ scripts/release
 
 Once a version is published, it can't be replaced. Release a fix under a new version.
 
-## Try changes before releasing
+## Publish locally
 
-Set the next version in `gradle.properties` and publish to your local Maven cache:
+`scripts/publish-local` builds every module and installs it in your local Maven repository, `~/.m2/repository`. Use it to try changes in another project on your machine before releasing. It always uses the current `version` from `gradle.properties`, includes uncommitted changes, and creates no tag.
 
 ```bash
-./gradlew publishToMavenLocal
+scripts/publish-local [--test] [--repo <dir>]
 ```
 
-Temporarily add `mavenLocal()` to the other project's repositories and use that version.
+| Option | Purpose |
+|---|---|
+| `--test` | Run the tests before publishing. By default tests are skipped. |
+| `--repo <dir>` | Publish to another directory. |
+| `-h`, `--help` | Show the usage. |
+
+### Examples
+
+Publish the current code:
+
+```bash
+scripts/publish-local
+```
+
+```text
+Published EventMint 0.1.0 to /home/you/.m2/repository/io/eventmint
+```
+
+Run the tests first:
+
+```bash
+scripts/publish-local --test
+```
+
+Publish to a separate directory:
+
+```bash
+scripts/publish-local --repo /tmp/eventmint-repo
+```
+
+Running the script again replaces the local build of the same version.
+
+### Use the local build
+
+In the other project's `build.gradle.kts`, put `mavenLocal()` before the other repositories:
+
+```kotlin
+repositories {
+    mavenLocal {
+        content { includeGroup("io.eventmint") }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    implementation("io.eventmint:eventmint-cqrs-es:0.1.0")
+}
+```
+
+If you used `--repo`, replace `mavenLocal` with `maven("/tmp/eventmint-repo")`.
+
+If that project reads the version from `gradle/libs.versions.toml`, set it there:
+
+```toml
+[versions]
+eventmint = "0.1.0"
+```
+
+While `mavenLocal()` comes first, the local build hides a released build with the same version. Remove `mavenLocal()` before committing, because CI can't see your local repository.
+
+### Remove a local build
+
+```bash
+rm -rf ~/.m2/repository/io/eventmint
+```
 
 ## Use a released version
 

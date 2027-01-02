@@ -1,0 +1,151 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.eventmint",
+    "module": "eventmint-cqrs-es",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-cqrs",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-es",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-cqrs-es-0.1.0.jar",
+          "url": "eventmint-cqrs-es-0.1.0.jar",
+          "size": 56154,
+          "sha512": "028c685655d5de1201f9c2f8a8b7bb67465ccadfc460c4f7686789b6dc01e01665532281eb3337ca16f71b8352ed2278916a715cbc876a5410102a9319685ef0",
+          "sha256": "9b2455db8f4f17934dc06be3a27842efb9494f524e7da7ffa3c06b5bdd65e9f2",
+          "sha1": "21ca925c70ce144bbb98c5d5d3a387a50bc6ab14",
+          "md5": "b2e60302f155ae65814575e12a83586f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-cqrs",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-es",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-cqrs-es-0.1.0.jar",
+          "url": "eventmint-cqrs-es-0.1.0.jar",
+          "size": 56154,
+          "sha512": "028c685655d5de1201f9c2f8a8b7bb67465ccadfc460c4f7686789b6dc01e01665532281eb3337ca16f71b8352ed2278916a715cbc876a5410102a9319685ef0",
+          "sha256": "9b2455db8f4f17934dc06be3a27842efb9494f524e7da7ffa3c06b5bdd65e9f2",
+          "sha1": "21ca925c70ce144bbb98c5d5d3a387a50bc6ab14",
+          "md5": "b2e60302f155ae65814575e12a83586f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "eventmint-cqrs-es-0.1.0-sources.jar",
+          "url": "eventmint-cqrs-es-0.1.0-sources.jar",
+          "size": 16847,
+          "sha512": "feafd1c18abda1271abacb55e0cb60f751881672ed911c8e306931a2b7fe75cbf4cf4a2499412c4dd3744c75c8f3850e37e0f090c00aed5cf72b28614738eb16",
+          "sha256": "14881f00425e0285579692d7bdcbb719875bd2cf96774221e76e0d149a1d877e",
+          "sha1": "eaa649c241e57c73119d33ec2bce0b561c6f6374",
+          "md5": "23efd4edb5cb9ae100a1595bb727d57f"
+        }
+      ]
+    }
+  ]
+}

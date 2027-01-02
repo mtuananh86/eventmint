@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.eventmint",
+    "module": "eventmint-eventlog-postgres",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "org.postgresql",
+          "module": "postgresql",
+          "version": {
+            "requires": "42.7.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-eventlog-postgres-0.1.0.jar",
+          "url": "eventmint-eventlog-postgres-0.1.0.jar",
+          "size": 74160,
+          "sha512": "59fd6ae450917531fea3c7bd82d722eb9e161d71c337b1f6c97bd04134cc3a60aca397e1f2e34e8a13d72c1873392ef32a1cbce5f8670a53df75a30ba0a6b212",
+          "sha256": "d55f7d70b72403b5583c9a0bfabc157dc45d74349847648e39697dd91ae6062a",
+          "sha1": "12dd3f2e08ccde653ad3bb41b8946aea122e250e",
+          "md5": "cc3e2d848491cba85faad835f4778b81"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "org.postgresql",
+          "module": "postgresql",
+          "version": {
+            "requires": "42.7.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-eventlog-postgres-0.1.0.jar",
+          "url": "eventmint-eventlog-postgres-0.1.0.jar",
+          "size": 74160,
+          "sha512": "59fd6ae450917531fea3c7bd82d722eb9e161d71c337b1f6c97bd04134cc3a60aca397e1f2e34e8a13d72c1873392ef32a1cbce5f8670a53df75a30ba0a6b212",
+          "sha256": "d55f7d70b72403b5583c9a0bfabc157dc45d74349847648e39697dd91ae6062a",
+          "sha1": "12dd3f2e08ccde653ad3bb41b8946aea122e250e",
+          "md5": "cc3e2d848491cba85faad835f4778b81"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "eventmint-eventlog-postgres-0.1.0-sources.jar",
+          "url": "eventmint-eventlog-postgres-0.1.0-sources.jar",
+          "size": 24279,
+          "sha512": "427f2d6e1d34c0e4b2758459c788cdae56b4c47d4e9c5e360a1c76dafea59921c1eff41e506b8d59dbdb6dd4149ee26adf86126d509b51c89885dac2d460a4eb",
+          "sha256": "fae095dd4c9e01114d233894416da539a310d20331580c2968029de4d58abebc",
+          "sha1": "f5184caa8cda72a1a5836128c6d69659219a93b1",
+          "md5": "cab0b02644e8ca087073945e948ced0d"
+        }
+      ]
+    }
+  ]
+}

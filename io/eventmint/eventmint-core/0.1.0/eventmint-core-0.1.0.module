@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.eventmint",
+    "module": "eventmint-core",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-core-0.1.0.jar",
+          "url": "eventmint-core-0.1.0.jar",
+          "size": 203768,
+          "sha512": "353930de3616a7c574d26212a3408aaf87e487105ff0aa0307e11a19b0b6f47581f402fe5ed93eae6803eb08577865648db8ac96d24aeae5205cc9fd44b36b4d",
+          "sha256": "7882375683da493e098a993f40964b26827351565549a8455edda3ec191a67fd",
+          "sha1": "557c76afc5899965db00bfc45b9ac9b05c53ec5d",
+          "md5": "60baf50790fb6a8fc94c7f08b743dfbc"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-core-0.1.0.jar",
+          "url": "eventmint-core-0.1.0.jar",
+          "size": 203768,
+          "sha512": "353930de3616a7c574d26212a3408aaf87e487105ff0aa0307e11a19b0b6f47581f402fe5ed93eae6803eb08577865648db8ac96d24aeae5205cc9fd44b36b4d",
+          "sha256": "7882375683da493e098a993f40964b26827351565549a8455edda3ec191a67fd",
+          "sha1": "557c76afc5899965db00bfc45b9ac9b05c53ec5d",
+          "md5": "60baf50790fb6a8fc94c7f08b743dfbc"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "eventmint-core-0.1.0-sources.jar",
+          "url": "eventmint-core-0.1.0-sources.jar",
+          "size": 55225,
+          "sha512": "61eaf9fa8014a0f35d50c4f4f2bce5b56b893852e353d2d947c65ca4c82b0669fbaaaf4737e48807161f80cc6cf47f10ad698583f8d210107c4069bb2255df9a",
+          "sha256": "2e1ecfb759158a2a7ba0e960eb145ffa0cdbd00cfc7db7b38a17590770a8b410",
+          "sha1": "a3e25c768b9151bb39beb70be4bc7ad8e2102d9f",
+          "md5": "170da56168e1766ecb8eeb442fd4c49f"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.eventmint",
+    "module": "eventmint-es",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-domain",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-es-0.1.0.jar",
+          "url": "eventmint-es-0.1.0.jar",
+          "size": 59399,
+          "sha512": "b58d5c49b7aa15d4ca90472dba84c58a8049bb2d714fc025000161445f0704ede28f0ce9698e90426d285f69107f32422f283cb7291af0762154570833742936",
+          "sha256": "a39ce0e4b8406339eba53462c3e9763c9765f5eab0a2177cc07e19b310c3b8c8",
+          "sha1": "614b6c48736ec5afdda36bcb0deaa5a545185655",
+          "md5": "66469e58a9e2f639dc6e84f022281959"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.oshai",
+          "module": "kotlin-logging-jvm",
+          "version": {
+            "requires": "7.0.13"
+          }
+        },
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.16"
+          }
+        },
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-domain",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-es-0.1.0.jar",
+          "url": "eventmint-es-0.1.0.jar",
+          "size": 59399,
+          "sha512": "b58d5c49b7aa15d4ca90472dba84c58a8049bb2d714fc025000161445f0704ede28f0ce9698e90426d285f69107f32422f283cb7291af0762154570833742936",
+          "sha256": "a39ce0e4b8406339eba53462c3e9763c9765f5eab0a2177cc07e19b310c3b8c8",
+          "sha1": "614b6c48736ec5afdda36bcb0deaa5a545185655",
+          "md5": "66469e58a9e2f639dc6e84f022281959"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "eventmint-es-0.1.0-sources.jar",
+          "url": "eventmint-es-0.1.0-sources.jar",
+          "size": 19585,
+          "sha512": "43501b12ccc2ced5d118b5cd68a909ecc9d1200f42f16062d1312c6ee7ebaaa532da0b6182f413a51b04154ec918ed110145bd69240b26e6b9eee5505822da2a",
+          "sha256": "d3b3e019823573e38d96f02e15ba880848c1e7f83b9dfaad0031ebf855560143",
+          "sha1": "a3adabdea6ffc804c261f12728530f0c0d283f8b",
+          "md5": "edd00f7a1e4e2f6d652489ab6f441e4f"
+        }
+      ]
+    }
+  ]
+}

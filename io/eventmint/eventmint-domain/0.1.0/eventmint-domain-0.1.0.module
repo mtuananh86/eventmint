@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.eventmint",
+    "module": "eventmint-domain",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-domain-0.1.0.jar",
+          "url": "eventmint-domain-0.1.0.jar",
+          "size": 18990,
+          "sha512": "846eb485603bb431dcfe6a5c59c9116fa72348fc4aacf3762275c0905b0848372d036bcfd255a5401075becc66ada8f22c4b880112d3d64bf7cd034ff421ac82",
+          "sha256": "97a32270ad1e939b1946ca57c95540fddb8a25418beb0968c5f67d7f587a6782",
+          "sha1": "287e326808abc645ae0d03d8842ce4a9dc9c3a77",
+          "md5": "706bce88b12d77a704a89bdd0ebfcb27"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.eventmint",
+          "module": "eventmint-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "eventmint-domain-0.1.0.jar",
+          "url": "eventmint-domain-0.1.0.jar",
+          "size": 18990,
+          "sha512": "846eb485603bb431dcfe6a5c59c9116fa72348fc4aacf3762275c0905b0848372d036bcfd255a5401075becc66ada8f22c4b880112d3d64bf7cd034ff421ac82",
+          "sha256": "97a32270ad1e939b1946ca57c95540fddb8a25418beb0968c5f67d7f587a6782",
+          "sha1": "287e326808abc645ae0d03d8842ce4a9dc9c3a77",
+          "md5": "706bce88b12d77a704a89bdd0ebfcb27"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "eventmint-domain-0.1.0-sources.jar",
+          "url": "eventmint-domain-0.1.0-sources.jar",
+          "size": 5961,
+          "sha512": "2e87b28eeeea21941a7b1f59ea0cd4301878ab00410b447bc22ee571ca64700ec38d6a74e80a9328c6d3e44ae1c7d1cd5f964f26f0ba662454e5441f3dea0553",
+          "sha256": "42816c6de13bd4301964505b83a7510f359b4fa5db7348ad5c4fba85b1313730",
+          "sha1": "6af767839ad45723e2204e79d6de454cdc9cf8db",
+          "md5": "51f06f020109f37a8233adb7a59f909e"
+        }
+      ]
+    }
+  ]
+}

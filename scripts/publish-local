@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Publishes every module to the local Maven repository with the version from gradle.properties.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+usage() {
+  cat <<USAGE
+Usage: scripts/publish-local [--test] [--repo <dir>]
+
+Publishes all EventMint modules to the local Maven repository using the version in gradle.properties.
+
+  --test         Run the tests before publishing
+  --repo <dir>   Publish to <dir> instead of ~/.m2/repository
+  -h, --help     Show this help
+USAGE
+}
+
+fail() {
+  echo "Error: $*" >&2
+  exit 1
+}
+
+tasks=()
+repo="$HOME/.m2/repository"
+args=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --test) tasks+=(test) ;;
+    --repo)
+      [ $# -ge 2 ] && [ -n "$2" ] || fail "--repo needs a directory"
+      mkdir -p "$2"
+      repo="$(cd "$2" && pwd)"
+      args+=("-Dmaven.repo.local=$repo")
+      shift
+      ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 1 ;;
+  esac
+  shift
+done
+tasks+=(publishToMavenLocal)
+
+version="$(sed -n 's/^version=//p' gradle.properties | tr -d '[:space:]')"
+[ -n "$version" ] || fail "no 'version' found in gradle.properties"
+
+target="$repo/io/eventmint"
+if [ -d "$target/eventmint-core/$version" ]; then
+  echo "Replacing the existing local build of EventMint $version."
+fi
+
+echo "Publishing EventMint $version to $repo"
+./gradlew "${tasks[@]}" "-Pversion=$version" ${args[@]+"${args[@]}"}
+
+cat <<DONE
+
+Published EventMint $version to $target
+
+Use it from another project:
+  repositories {
+      mavenLocal { content { includeGroup("io.eventmint") } }
+      mavenCentral()
+  }
+  dependencies {
+      implementation("io.eventmint:eventmint-cqrs-es:$version")
+  }
+DONE
